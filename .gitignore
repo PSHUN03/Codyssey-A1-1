@@ -1,0 +1,18 @@
+# 파이썬이 자동으로 만드는 파일
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 프로그램 실행 중에 생기는 결과물 (소스 코드가 아니므로 추적하지 않는다)
+prompts.json
+exports/
+
+# 에디터 / 운영체제 설정 파일
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 과제 안내 문서 (제출물이 아님)
+A1-1 과제미션.md
