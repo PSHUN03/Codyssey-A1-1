@@ -1,0 +1,160 @@
+"""나만의 프롬프트 관리 (My Prompt Manager)
+
+이전 미션에서 만든 AI 프롬프트를 한곳에 모아 두고
+추가 / 조회 / 검색 / 즐겨찾기 등으로 관리하는 콘솔 프로그램이다.
+
+- Python 3.10 이상에서 동작한다.
+- 외부 라이브러리 없이 표준 라이브러리(json, os, sys)만 사용한다.
+"""
+
+import json
+import os
+import sys
+
+# 출력 인코딩을 UTF-8로 맞춰 한글과 이모지가 깨지지 않도록 한다.
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except (AttributeError, OSError):
+    pass
+
+# 미리 정의된 카테고리 목록
+CATEGORIES = ["텍스트 생성", "이미지 생성", "영상 생성", "페르소나", "자동화", "기타"]
+
+DATA_FILE = "prompts.json"   # 보너스: 프롬프트를 저장할 JSON 파일
+EXPORT_DIR = "exports"       # 보너스: Markdown 파일을 내보낼 폴더
+LINE = "─" * 44              # 화면을 구분해 주는 가로선
+
+
+def make_prompt(title, content, category, favorite=False):
+    """프롬프트 한 개를 딕셔너리로 만들어 돌려준다."""
+    return {
+        "title": title,
+        "content": content,
+        "category": category,
+        "favorite": favorite,
+        "views": 0,
+    }
+
+
+def get_default_prompts():
+    """이전 미션에서 작성한 프롬프트를 기본 데이터(리스트)로 돌려준다."""
+    return [
+        make_prompt(
+            "블로그 글 작성 도우미",
+            "당신은 10년 경력의 전문 블로거입니다.\n"
+            "주어진 주제에 대해 SEO에 최적화된 블로그 글을 작성해 주세요.\n"
+            "서론, 본론, 결론 구조를 갖추고 문단마다 소제목을 답니다.\n"
+            "마지막에 독자의 관심을 끄는 제목 후보를 3개 제안해 주세요.\n"
+            "주제: {주제}",
+            "텍스트 생성",
+            favorite=True,
+        ),
+        make_prompt(
+            "제품 썸네일 이미지 생성",
+            "다음 제품의 매력적인 썸네일 이미지를 생성해 주세요.\n"
+            "제품: {제품명}\n"
+            "스타일: 미니멀한 스튜디오 조명, 파스텔 배경, 부드러운 그림자\n"
+            "구도: 정면 45도, 제품이 화면의 60%를 차지하도록\n"
+            "비율: 1:1 / 고해상도 / 텍스트 없음",
+            "이미지 생성",
+        ),
+        make_prompt(
+            "숏폼 광고 스크립트 작성",
+            "15초짜리 숏폼 광고 영상의 스크립트를 작성해 주세요.\n"
+            "제품: {제품명}, 타깃: {타깃 고객}\n"
+            "구성: 0~3초 후킹 문장, 3~10초 핵심 장점 2가지, 10~15초 행동 유도\n"
+            "장면마다 화면 설명과 나레이션을 나누어 표로 정리해 주세요.",
+            "영상 생성",
+        ),
+        make_prompt(
+            "IT 컨설턴트 페르소나",
+            "당신은 15년 경력의 IT 컨설턴트입니다.\n"
+            "전문 용어는 반드시 쉬운 비유로 한 번 더 풀어서 설명합니다.\n"
+            "답변은 (1) 현재 상황 요약 (2) 선택지 비교 (3) 추천안과 근거\n"
+            "순서로 구성하고, 마지막에 다음 행동 3가지를 제안합니다.",
+            "페르소나",
+            favorite=True,
+        ),
+        make_prompt(
+            "뉴스레터 요약 자동화",
+            "아래 뉴스 기사 목록을 사내 뉴스레터용으로 정리해 주세요.\n"
+            "각 기사마다 한 줄 제목과 2문장 요약을 만들고,\n"
+            "마지막에 '오늘의 인사이트'를 3줄로 정리합니다.\n"
+            "말투는 정중하지만 간결한 존댓말로 통일해 주세요.\n"
+            "기사 목록: {기사}",
+            "자동화",
+        ),
+    ]
+
+
+def print_title(text):
+    """기능 제목을 화면 위쪽에 출력한다."""
+    print(f"\n=== {text} ===")
+
+
+def input_required(label):
+    """빈 값이 들어오면 다시 물어보는 입력 함수."""
+    while True:
+        value = input(label).strip()
+        if value:
+            return value
+        print("[안내] 값이 비어 있습니다. 다시 입력해 주세요.")
+
+
+def format_prompt(number, prompt):
+    """목록에 출력할 한 줄 문자열을 만든다."""
+    star = " ⭐" if prompt["favorite"] else ""
+    return f"{number}. [{prompt['category']}] {prompt['title']}{star}"
+
+
+def print_prompts(items):
+    """(번호, 프롬프트) 쌍의 목록을 화면에 출력한다."""
+    for number, prompt in items:
+        print(format_prompt(number, prompt))
+
+
+def ask_index(prompts, label):
+    """프롬프트 번호를 입력받아 리스트 인덱스로 바꿔 준다. 잘못되면 None."""
+    if not prompts:
+        print("등록된 프롬프트가 없습니다.")
+        return None
+
+    answer = input(label).strip()
+    if not answer.isdigit():
+        print("\n[안내] 숫자로 된 번호를 입력해 주세요.")
+        return None
+
+    index = int(answer) - 1
+    if index < 0 or index >= len(prompts):
+        print(f"\n[안내] 1 ~ {len(prompts)}번 사이의 번호만 입력할 수 있습니다.")
+        return None
+    return index
+
+
+def choose_category():
+    """미리 정의된 카테고리를 고르거나 직접 입력하게 한다."""
+    print("\n카테고리 선택:")
+    for number, name in enumerate(CATEGORIES, start=1):
+        print(f"{number}) {name}")
+    print(f"{len(CATEGORIES) + 1}) 직접 입력")
+
+    while True:
+        answer = input("선택: ").strip()
+        if answer.isdigit():
+            choice = int(answer)
+            if 1 <= choice <= len(CATEGORIES):
+                return CATEGORIES[choice - 1]
+            if choice == len(CATEGORIES) + 1:
+                return input_required("카테고리 이름: ")
+        print("[안내] 목록에 있는 번호를 입력해 주세요.")
+
+
+def main():
+    """기본 프롬프트 데이터가 제대로 만들어지는지 확인한다."""
+    prompts = get_default_prompts()
+    print(f"기본 프롬프트 {len(prompts)}개를 불러왔습니다.")
+    print_prompts(list(enumerate(prompts, start=1)))
+
+
+if __name__ == "__main__":
+    main()
