@@ -149,9 +149,22 @@ def choose_category():
         print("[안내] 목록에 있는 번호를 입력해 주세요.")
 
 
+def add_prompt(prompts):
+    """새 프롬프트를 입력받아 리스트에 추가한다."""
+    print_title("프롬프트 추가")
+
+    title = input_required("제목: ")
+    content = input_required("내용: ")
+    category = choose_category()
+
+    prompts.append(make_prompt(title, content, category))
+    print(f"\n'{title}' 프롬프트가 추가되었습니다!")
+
+
 def show_menu():
     """메뉴를 화면에 출력한다."""
     print("\n=== 나만의 프롬프트 관리 ===")
+    print(" 1. 프롬프트 추가")
     print(" 0. 종료")
 
 
@@ -172,6 +185,8 @@ def main():
         if choice == "0":
             print("\n프로그램을 종료합니다. 안녕히 가세요!")
             break
+        elif choice == "1":
+            add_prompt(prompts)
         else:
             print("\n[안내] 잘못된 번호입니다. 메뉴에서 다시 선택해 주세요.")
 
