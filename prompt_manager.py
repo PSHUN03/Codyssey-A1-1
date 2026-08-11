@@ -161,10 +161,23 @@ def add_prompt(prompts):
     print(f"\n'{title}' 프롬프트가 추가되었습니다!")
 
 
+def show_list(prompts):
+    """저장된 모든 프롬프트를 번호와 함께 출력한다."""
+    print_title("프롬프트 목록")
+
+    if not prompts:
+        print("등록된 프롬프트가 없습니다. 1번 메뉴로 먼저 추가해 주세요.")
+        return
+
+    print_prompts(list(enumerate(prompts, start=1)))
+    print(f"\n총 {len(prompts)}개의 프롬프트")
+
+
 def show_menu():
     """메뉴를 화면에 출력한다."""
     print("\n=== 나만의 프롬프트 관리 ===")
     print(" 1. 프롬프트 추가")
+    print(" 2. 프롬프트 목록")
     print(" 0. 종료")
 
 
@@ -187,6 +200,8 @@ def main():
             break
         elif choice == "1":
             add_prompt(prompts)
+        elif choice == "2":
+            show_list(prompts)
         else:
             print("\n[안내] 잘못된 번호입니다. 메뉴에서 다시 선택해 주세요.")
 
