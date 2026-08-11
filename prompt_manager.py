@@ -149,11 +149,31 @@ def choose_category():
         print("[안내] 목록에 있는 번호를 입력해 주세요.")
 
 
+def show_menu():
+    """메뉴를 화면에 출력한다."""
+    print("\n=== 나만의 프롬프트 관리 ===")
+    print(" 0. 종료")
+
+
 def main():
-    """기본 프롬프트 데이터가 제대로 만들어지는지 확인한다."""
+    """프로그램 진입점. 메뉴를 반복해서 보여 주고 선택한 기능을 실행한다."""
     prompts = get_default_prompts()
     print(f"기본 프롬프트 {len(prompts)}개를 불러왔습니다.")
-    print_prompts(list(enumerate(prompts, start=1)))
+
+    while True:
+        show_menu()
+
+        try:
+            choice = input("선택: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print("\n프로그램을 종료합니다.")
+            break
+
+        if choice == "0":
+            print("\n프로그램을 종료합니다. 안녕히 가세요!")
+            break
+        else:
+            print("\n[안내] 잘못된 번호입니다. 메뉴에서 다시 선택해 주세요.")
 
 
 if __name__ == "__main__":
