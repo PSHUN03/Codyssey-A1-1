@@ -301,6 +301,24 @@ def edit_prompt(prompts):
     print(f"\n'{prompt['title']}' 프롬프트를 수정했습니다.")
 
 
+def delete_prompt(prompts):
+    """번호를 입력받아 프롬프트를 삭제한다."""
+    print_title("프롬프트 삭제")
+
+    index = ask_index(prompts, "삭제할 프롬프트 번호: ")
+    if index is None:
+        return
+
+    prompt = prompts[index]
+    answer = input(f"'{prompt['title']}' 프롬프트를 정말 삭제할까요? (y/N): ").strip().lower()
+    if answer != "y":
+        print("삭제를 취소했습니다.")
+        return
+
+    prompts.pop(index)
+    print(f"\n'{prompt['title']}' 프롬프트를 삭제했습니다.")
+
+
 def show_menu():
     """메뉴를 화면에 출력한다."""
     print("\n=== 나만의 프롬프트 관리 ===")
@@ -312,6 +330,7 @@ def show_menu():
     print(" 6. 즐겨찾기 관리")
     print(" 7. 즐겨찾기 목록")
     print(" 8. 프롬프트 수정")
+    print(" 9. 프롬프트 삭제")
     print(" 0. 종료")
 
 
@@ -348,6 +367,8 @@ def main():
             show_favorites(prompts)
         elif choice == "8":
             edit_prompt(prompts)
+        elif choice == "9":
+            delete_prompt(prompts)
         else:
             print("\n[안내] 잘못된 번호입니다. 메뉴에서 다시 선택해 주세요.")
 
