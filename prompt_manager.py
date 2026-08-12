@@ -246,6 +246,36 @@ def show_detail(prompts):
     print(LINE)
 
 
+def toggle_favorite(prompts):
+    """번호를 입력받아 즐겨찾기를 추가하거나 해제한다."""
+    print_title("즐겨찾기 관리")
+
+    index = ask_index(prompts, "프롬프트 번호 입력: ")
+    if index is None:
+        return
+
+    prompt = prompts[index]
+    prompt["favorite"] = not prompt["favorite"]
+
+    if prompt["favorite"]:
+        print(f"\n'{prompt['title']}' 프롬프트를 즐겨찾기에 추가했습니다!")
+    else:
+        print(f"\n'{prompt['title']}' 프롬프트를 즐겨찾기에서 해제했습니다.")
+
+
+def show_favorites(prompts):
+    """즐겨찾기한 프롬프트만 모아서 출력한다."""
+    print_title("즐겨찾기 목록")
+
+    found = [(i, p) for i, p in enumerate(prompts, start=1) if p["favorite"]]
+    if not found:
+        print("즐겨찾기한 프롬프트가 없습니다. 6번 메뉴에서 추가할 수 있습니다.")
+        return
+
+    print_prompts(found)
+    print(f"\n총 {len(found)}개의 즐겨찾기")
+
+
 def show_menu():
     """메뉴를 화면에 출력한다."""
     print("\n=== 나만의 프롬프트 관리 ===")
@@ -254,6 +284,8 @@ def show_menu():
     print(" 3. 카테고리별 조회")
     print(" 4. 프롬프트 검색")
     print(" 5. 프롬프트 상세 보기")
+    print(" 6. 즐겨찾기 관리")
+    print(" 7. 즐겨찾기 목록")
     print(" 0. 종료")
 
 
@@ -284,6 +316,10 @@ def main():
             search_prompt(prompts)
         elif choice == "5":
             show_detail(prompts)
+        elif choice == "6":
+            toggle_favorite(prompts)
+        elif choice == "7":
+            show_favorites(prompts)
         else:
             print("\n[안내] 잘못된 번호입니다. 메뉴에서 다시 선택해 주세요.")
 
