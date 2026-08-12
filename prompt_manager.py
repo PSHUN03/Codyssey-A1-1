@@ -319,6 +319,23 @@ def delete_prompt(prompts):
     print(f"\n'{prompt['title']}' 프롬프트를 삭제했습니다.")
 
 
+def show_top_viewed(prompts):
+    """조회수가 높은 순서대로 프롬프트를 보여 준다."""
+    print_title("조회수 Top 목록")
+
+    if not prompts:
+        print("등록된 프롬프트가 없습니다.")
+        return
+
+    ranked = sorted(enumerate(prompts, start=1), key=lambda pair: pair[1]["views"], reverse=True)
+
+    for rank, (number, prompt) in enumerate(ranked[:5], start=1):
+        star = " ⭐" if prompt["favorite"] else ""
+        print(f"{rank}위 | 조회 {prompt['views']}회 | [{prompt['category']}] {prompt['title']}{star} (번호 {number})")
+
+    print(f"\n상세 보기(5번)를 실행할 때마다 조회수가 올라갑니다.")
+
+
 def show_menu():
     """메뉴를 화면에 출력한다."""
     print("\n=== 나만의 프롬프트 관리 ===")
@@ -331,6 +348,7 @@ def show_menu():
     print(" 7. 즐겨찾기 목록")
     print(" 8. 프롬프트 수정")
     print(" 9. 프롬프트 삭제")
+    print("10. 조회수 Top 목록")
     print(" 0. 종료")
 
 
@@ -369,6 +387,8 @@ def main():
             edit_prompt(prompts)
         elif choice == "9":
             delete_prompt(prompts)
+        elif choice == "10":
+            show_top_viewed(prompts)
         else:
             print("\n[안내] 잘못된 번호입니다. 메뉴에서 다시 선택해 주세요.")
 
