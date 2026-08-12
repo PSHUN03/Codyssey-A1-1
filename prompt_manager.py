@@ -223,6 +223,29 @@ def search_prompt(prompts):
     print(f"\n{len(found)}개의 프롬프트를 찾았습니다.")
 
 
+def show_detail(prompts):
+    """번호를 입력받아 프롬프트 전체 내용을 보여 주고 조회수를 1 올린다."""
+    print_title("프롬프트 상세 보기")
+
+    index = ask_index(prompts, "번호 입력: ")
+    if index is None:
+        return
+
+    prompt = prompts[index]
+    prompt["views"] += 1          # 보너스: 사용 횟수(조회수) 기록
+
+    print()
+    print(LINE)
+    print(f"제목: {prompt['title']}")
+    print(f"카테고리: {prompt['category']}")
+    print(f"즐겨찾기: {'⭐' if prompt['favorite'] else '없음'}")
+    print(f"조회수: {prompt['views']}회")
+    print(LINE)
+    print("내용:")
+    print(prompt["content"])
+    print(LINE)
+
+
 def show_menu():
     """메뉴를 화면에 출력한다."""
     print("\n=== 나만의 프롬프트 관리 ===")
@@ -230,6 +253,7 @@ def show_menu():
     print(" 2. 프롬프트 목록")
     print(" 3. 카테고리별 조회")
     print(" 4. 프롬프트 검색")
+    print(" 5. 프롬프트 상세 보기")
     print(" 0. 종료")
 
 
@@ -258,6 +282,8 @@ def main():
             show_by_category(prompts)
         elif choice == "4":
             search_prompt(prompts)
+        elif choice == "5":
+            show_detail(prompts)
         else:
             print("\n[안내] 잘못된 번호입니다. 메뉴에서 다시 선택해 주세요.")
 
