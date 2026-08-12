@@ -173,11 +173,42 @@ def show_list(prompts):
     print(f"\n총 {len(prompts)}개의 프롬프트")
 
 
+def show_by_category(prompts):
+    """카테고리를 고르면 그 카테고리의 프롬프트만 출력한다."""
+    print_title("카테고리별 조회")
+
+    # 기본 카테고리 + 사용자가 직접 입력한 카테고리를 함께 보여 준다.
+    names = list(CATEGORIES)
+    for prompt in prompts:
+        if prompt["category"] not in names:
+            names.append(prompt["category"])
+
+    for number, name in enumerate(names, start=1):
+        print(f"{number}) {name}")
+
+    answer = input("선택: ").strip()
+    if not answer.isdigit() or not 1 <= int(answer) <= len(names):
+        print("\n[안내] 목록에 있는 번호를 입력해 주세요.")
+        return
+
+    selected = names[int(answer) - 1]
+    found = [(i, p) for i, p in enumerate(prompts, start=1) if p["category"] == selected]
+
+    if not found:
+        print(f"\n[{selected}] 카테고리에는 등록된 프롬프트가 없습니다.")
+        return
+
+    print(f"\n[{selected}] 카테고리 프롬프트:")
+    print_prompts(found)
+    print(f"\n총 {len(found)}개의 프롬프트")
+
+
 def show_menu():
     """메뉴를 화면에 출력한다."""
     print("\n=== 나만의 프롬프트 관리 ===")
     print(" 1. 프롬프트 추가")
     print(" 2. 프롬프트 목록")
+    print(" 3. 카테고리별 조회")
     print(" 0. 종료")
 
 
@@ -202,6 +233,8 @@ def main():
             add_prompt(prompts)
         elif choice == "2":
             show_list(prompts)
+        elif choice == "3":
+            show_by_category(prompts)
         else:
             print("\n[안내] 잘못된 번호입니다. 메뉴에서 다시 선택해 주세요.")
 
