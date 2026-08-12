@@ -203,12 +203,33 @@ def show_by_category(prompts):
     print(f"\n총 {len(found)}개의 프롬프트")
 
 
+def search_prompt(prompts):
+    """키워드가 제목 또는 내용에 들어 있는 프롬프트를 찾는다."""
+    print_title("프롬프트 검색")
+
+    keyword = input_required("검색어: ").lower()
+    found = [
+        (i, p)
+        for i, p in enumerate(prompts, start=1)
+        if keyword in p["title"].lower() or keyword in p["content"].lower()
+    ]
+
+    if not found:
+        print(f"\n'{keyword}' 에 대한 검색 결과가 없습니다.")
+        return
+
+    print("\n검색 결과:")
+    print_prompts(found)
+    print(f"\n{len(found)}개의 프롬프트를 찾았습니다.")
+
+
 def show_menu():
     """메뉴를 화면에 출력한다."""
     print("\n=== 나만의 프롬프트 관리 ===")
     print(" 1. 프롬프트 추가")
     print(" 2. 프롬프트 목록")
     print(" 3. 카테고리별 조회")
+    print(" 4. 프롬프트 검색")
     print(" 0. 종료")
 
 
@@ -235,6 +256,8 @@ def main():
             show_list(prompts)
         elif choice == "3":
             show_by_category(prompts)
+        elif choice == "4":
+            search_prompt(prompts)
         else:
             print("\n[안내] 잘못된 번호입니다. 메뉴에서 다시 선택해 주세요.")
 
