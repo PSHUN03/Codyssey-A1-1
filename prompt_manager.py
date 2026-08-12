@@ -276,6 +276,31 @@ def show_favorites(prompts):
     print(f"\n총 {len(found)}개의 즐겨찾기")
 
 
+def edit_prompt(prompts):
+    """기존 프롬프트의 제목, 내용, 카테고리를 수정한다."""
+    print_title("프롬프트 수정")
+
+    index = ask_index(prompts, "수정할 프롬프트 번호: ")
+    if index is None:
+        return
+
+    prompt = prompts[index]
+    print("\n(그냥 엔터를 누르면 기존 값을 그대로 둡니다.)")
+
+    title = input(f"제목 [{prompt['title']}]: ").strip()
+    if title:
+        prompt["title"] = title
+
+    content = input("내용 (새로 입력): ").strip()
+    if content:
+        prompt["content"] = content
+
+    if input(f"카테고리를 [{prompt['category']}] 에서 변경할까요? (y/N): ").strip().lower() == "y":
+        prompt["category"] = choose_category()
+
+    print(f"\n'{prompt['title']}' 프롬프트를 수정했습니다.")
+
+
 def show_menu():
     """메뉴를 화면에 출력한다."""
     print("\n=== 나만의 프롬프트 관리 ===")
@@ -286,6 +311,7 @@ def show_menu():
     print(" 5. 프롬프트 상세 보기")
     print(" 6. 즐겨찾기 관리")
     print(" 7. 즐겨찾기 목록")
+    print(" 8. 프롬프트 수정")
     print(" 0. 종료")
 
 
@@ -320,6 +346,8 @@ def main():
             toggle_favorite(prompts)
         elif choice == "7":
             show_favorites(prompts)
+        elif choice == "8":
+            edit_prompt(prompts)
         else:
             print("\n[안내] 잘못된 번호입니다. 메뉴에서 다시 선택해 주세요.")
 
