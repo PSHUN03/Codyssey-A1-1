@@ -379,6 +379,43 @@ def load_from_json(prompts):
     print(f"{len(prompts)}개의 프롬프트를 불러왔습니다.")
 
 
+def safe_filename(name):
+    """파일 이름으로 쓸 수 없는 글자를 밑줄로 바꾼다."""
+    result = ""
+    for char in name:
+        result += "_" if char in '\\/:*?"<>| ' else char
+    return result + ".md"
+
+
+def export_markdown(prompts):
+    """전체 프롬프트를 카테고리별 Markdown 파일로 내보낸다."""
+    print_title("카테고리별 Markdown 내보내기")
+
+    if not prompts:
+        print("내보낼 프롬프트가 없습니다.")
+        return
+
+    os.makedirs(EXPORT_DIR, exist_ok=True)
+
+    grouped = {}
+    for prompt in prompts:
+        grouped.setdefault(prompt["category"], []).append(prompt)
+
+    for category, items in grouped.items():
+        path = os.path.join(EXPORT_DIR, safe_filename(category))
+        with open(path, "w", encoding="utf-8") as file:
+            file.write(f"# {category}\n\n")
+            for prompt in items:
+                star = " ⭐" if prompt["favorite"] else ""
+                file.write(f"## {prompt['title']}{star}\n\n")
+                file.write(f"- 카테고리: {category}\n")
+                file.write(f"- 조회수: {prompt['views']}회\n\n")
+                file.write("```\n" + prompt["content"] + "\n```\n\n")
+        print(f"- {path} ({len(items)}개)")
+
+    print(f"\n총 {len(grouped)}개의 카테고리 파일을 '{EXPORT_DIR}' 폴더에 만들었습니다.")
+
+
 def show_menu():
     """메뉴를 화면에 출력한다."""
     print("\n=== 나만의 프롬프트 관리 ===")
@@ -394,6 +431,7 @@ def show_menu():
     print("10. 조회수 Top 목록")
     print("11. JSON 파일로 저장")
     print("12. JSON 파일에서 불러오기")
+    print("13. Markdown으로 내보내기")
     print(" 0. 종료")
 
 
@@ -438,6 +476,8 @@ def main():
             save_to_json(prompts)
         elif choice == "12":
             load_from_json(prompts)
+        elif choice == "13":
+            export_markdown(prompts)
         else:
             print("\n[안내] 잘못된 번호입니다. 메뉴에서 다시 선택해 주세요.")
 
