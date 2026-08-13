@@ -208,3 +208,4 @@ git merge --no-ff feature/prompt-list # 병합 커밋 cefee21
 | `docs/screenshots/` | 개발 환경 설정 · 실행 결과 · Git 기록 스크린샷 |
 | `prompts.json` | 11번 실행 시 생성 (자동 생성물이라 Git 추적 제외) |
 | `exports/` | 13번 실행 시 생성 (자동 생성물이라 Git 추적 제외) |
+이 저장소는 Codyssey A1-1 미션 결과물입니다.
