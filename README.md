@@ -4,13 +4,15 @@
 관리하는 Python 콘솔 프로그램입니다.
 외부 라이브러리 없이 파이썬 표준 문법(리스트, 딕셔너리, 조건문, 반복문, 함수)만으로 만들었습니다.
 
+**저장소:** https://github.com/PSHUN03/Codyssey-A1-1
+
 ## 실행 방법
 
 **필요 환경:** Python 3.10 이상
 
 ```bash
-git clone https://github.com/<사용자명>/<저장소명>.git
-cd <저장소명>
+git clone https://github.com/PSHUN03/Codyssey-A1-1.git
+cd Codyssey-A1-1
 python prompt_manager.py
 ```
 
@@ -89,6 +91,113 @@ prompts = [
     },
 ]
 ```
+
+기능은 모두 별도의 함수로 나누어 두었습니다.
+(`show_menu()`, `add_prompt()`, `show_list()`, `show_by_category()`, `search_prompt()`,
+`show_detail()`, `toggle_favorite()`, `show_favorites()` 등)
+
+## 개발 환경
+
+| VSCode 확장 | Python / Git 버전 |
+|---|---|
+| ![VSCode 확장](docs/screenshots/01_vscode_extensions.png) | ![Python·Git 버전](docs/screenshots/02_python_git_version.png) |
+
+| Git 사용자 설정 | hello.py 실행 |
+|---|---|
+| ![Git 설정](docs/screenshots/03_git_config.png) | ![hello.py 실행](docs/screenshots/04_hello_py_run.png) |
+
+**VSCode–GitHub 계정 연동**
+
+![VSCode GitHub 로그인](docs/screenshots/05_vscode_github_login.png)
+
+## 실행 화면
+
+**메뉴 화면**
+
+![메뉴](docs/screenshots/06_menu.png)
+
+**프롬프트 추가**
+
+![프롬프트 추가](docs/screenshots/07_add_prompt.png)
+
+**프롬프트 목록**
+
+![프롬프트 목록](docs/screenshots/08_prompt_list.png)
+
+**카테고리별 조회**
+
+![카테고리별 조회](docs/screenshots/09_category_view.png)
+
+**프롬프트 검색**
+
+![프롬프트 검색](docs/screenshots/10_search_found.png)
+
+**프롬프트 상세 보기**
+
+![상세 보기](docs/screenshots/12_detail_view.png)
+
+**즐겨찾기 관리 / 즐겨찾기 목록**
+
+| 즐겨찾기 추가 | 즐겨찾기 목록 |
+|---|---|
+| ![즐겨찾기 추가](docs/screenshots/13_favorite_add.png) | ![즐겨찾기 목록](docs/screenshots/14_favorite_list.png) |
+
+**잘못된 번호 입력 / 종료**
+
+| 잘못된 번호 (`99`) | 종료 (`0`) |
+|---|---|
+| ![잘못된 번호](docs/screenshots/15_invalid_input.png) | ![종료](docs/screenshots/16_exit.png) |
+
+보너스 기능(수정·삭제·조회수 Top·JSON 저장/불러오기·Markdown 내보내기)의 실행 화면은
+[`docs/screenshots/`](docs/screenshots) 폴더에 함께 담아 두었습니다.
+
+## Git 저장소 기록
+
+### 커밋
+
+기능 단위로 나누어 **20개가 넘는** 커밋을 남겼습니다. (아래는 작성 시점의 기록)
+
+```
+* 4296f90 docs: 스크린샷을 docs/screenshots로 정리하고 안내 문서 제거
+* bf6c478 docs: 제출 체크리스트와 스크린샷 가이드 추가
+* 5246b04 docs: README에 실행 방법·기능 목록·카테고리 설명 보강
+* 55e6b85 feat: 카테고리별 Markdown 내보내기 기능 구현 (보너스)
+* b7efe07 feat: JSON 파일 저장·불러오기 기능 구현 (보너스)
+* 7126632 feat: 조회수 기준 Top 목록 기능 구현 (보너스)
+* e7aedcb feat: 프롬프트 삭제 기능 구현 (보너스)
+* 64a6a8c feat: 프롬프트 수정 기능 구현 (보너스)
+* 76f15be feat: 즐겨찾기 추가·해제와 즐겨찾기 목록 구현
+* 88b5297 feat: 프롬프트 상세 보기 구현 및 조회수 기록
+* a9d4c0f feat: 키워드 검색 기능 구현
+* b7d9648 feat: 카테고리별 조회 기능 구현
+*   cefee21 Merge branch 'feature/prompt-list'
+|\
+| * 2880b96 feat: 프롬프트 목록 출력 기능 구현
+|/
+* 83fa6de feat: 프롬프트 추가 기능 구현
+* d3de410 feat: 메뉴 출력과 번호 선택 반복문 구현
+* 49426a2 feat: 기본 프롬프트 데이터와 공통 함수 추가
+* e076c4b chore: 개발 환경 확인용 hello.py 추가
+* 6db8614 docs: README에 프로젝트 제목과 한 줄 소개 작성
+* fc8bc86 chore: 저장소 초기화 및 .gitignore 추가
+```
+
+### 브랜치 생성과 병합
+
+**프롬프트 목록** 기능은 `main`이 아닌 별도 브랜치에서 작업한 뒤 병합했습니다.
+
+```bash
+git checkout -b feature/prompt-list   # 브랜치 생성 및 이동
+# ... 목록 기능 구현 후 커밋 (2880b96)
+git checkout main
+git merge --no-ff feature/prompt-list # 병합 커밋 cefee21
+```
+
+`--no-ff` 로 병합해 위 그래프에 분기(`|\`)와 병합(`|/`) 선이 그대로 남아 있습니다.
+
+| `git log --oneline --graph --all` | `git branch -a` |
+|---|---|
+| ![git log 그래프](docs/screenshots/25_git_log_graph.png) | ![git branch -a](docs/screenshots/26_git_branch_all.png) |
 
 ## 파일 구성
 
