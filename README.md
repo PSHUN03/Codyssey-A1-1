@@ -199,6 +199,9 @@ git merge --no-ff feature/prompt-list # 병합 커밋 cefee21
 |---|---|
 | ![git log 그래프](docs/screenshots/25_git_log_graph.png) | ![git branch -a](docs/screenshots/26_git_branch_all.png) |
 
+`push` · `pull` · `clone` 실행 결과와 GitHub 저장소 · 커밋 목록 페이지 화면은
+[`docs/screenshots/`](docs/screenshots) 폴더의 27~31번 파일에 있습니다.
+
 ## 파일 구성
 
 | 파일 | 설명 |
