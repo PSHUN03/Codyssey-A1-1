@@ -336,6 +336,49 @@ def show_top_viewed(prompts):
     print(f"\n상세 보기(5번)를 실행할 때마다 조회수가 올라갑니다.")
 
 
+def save_to_json(prompts):
+    """프롬프트 전체를 JSON 파일로 저장한다."""
+    print_title("JSON 파일로 저장")
+
+    try:
+        with open(DATA_FILE, "w", encoding="utf-8") as file:
+            json.dump(prompts, file, ensure_ascii=False, indent=2)
+    except OSError:
+        print("파일을 저장하지 못했습니다. 폴더 권한을 확인해 주세요.")
+        return
+
+    print(f"{len(prompts)}개의 프롬프트를 '{DATA_FILE}' 파일에 저장했습니다.")
+
+
+def load_from_json(prompts):
+    """JSON 파일에서 프롬프트를 읽어 현재 목록을 교체한다."""
+    print_title("JSON 파일에서 불러오기")
+
+    if not os.path.exists(DATA_FILE):
+        print(f"'{DATA_FILE}' 파일이 없습니다. 11번 메뉴로 먼저 저장해 주세요.")
+        return
+
+    try:
+        with open(DATA_FILE, "r", encoding="utf-8") as file:
+            loaded = json.load(file)
+    except (OSError, json.JSONDecodeError):
+        print("파일을 읽을 수 없습니다. 파일 내용을 확인해 주세요.")
+        return
+
+    prompts.clear()
+    for item in loaded:
+        prompt = make_prompt(
+            item.get("title", "제목 없음"),
+            item.get("content", ""),
+            item.get("category", "기타"),
+            item.get("favorite", False),
+        )
+        prompt["views"] = item.get("views", 0)
+        prompts.append(prompt)
+
+    print(f"{len(prompts)}개의 프롬프트를 불러왔습니다.")
+
+
 def show_menu():
     """메뉴를 화면에 출력한다."""
     print("\n=== 나만의 프롬프트 관리 ===")
@@ -349,6 +392,8 @@ def show_menu():
     print(" 8. 프롬프트 수정")
     print(" 9. 프롬프트 삭제")
     print("10. 조회수 Top 목록")
+    print("11. JSON 파일로 저장")
+    print("12. JSON 파일에서 불러오기")
     print(" 0. 종료")
 
 
@@ -389,6 +434,10 @@ def main():
             delete_prompt(prompts)
         elif choice == "10":
             show_top_viewed(prompts)
+        elif choice == "11":
+            save_to_json(prompts)
+        elif choice == "12":
+            load_from_json(prompts)
         else:
             print("\n[안내] 잘못된 번호입니다. 메뉴에서 다시 선택해 주세요.")
 
