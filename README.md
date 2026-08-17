@@ -16,6 +16,10 @@ cd Codyssey-A1-1
 python prompt_manager.py
 ```
 
+빈 폴더에서 위 세 줄을 그대로 실행한 결과입니다. 복제 직후 별도 설치 없이 바로 실행됩니다.
+
+![git clone 후 실행](docs/screenshots/32_git_clone_self.png)
+
 Windows에서 `python` 명령이 동작하지 않으면 `py prompt_manager.py` 로 실행합니다.
 실행하면 메뉴가 나타나고, 번호를 입력해 기능을 선택합니다. `0`을 누르면 종료됩니다.
 
